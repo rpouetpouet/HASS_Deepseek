@@ -97,24 +97,26 @@ HOLIDAYS_CN_2026: tuple[str, ...] = (
     "2026-10-05", "2026-10-06", "2026-10-07",
 )
 
-# 2027 — PROVISOIRE. L'avis annuel du Conseil d'État pour 2027 n'était PAS
-# publié au 15/10/2026 (il paraît vers début novembre) : seules les dates
-# statutaires du décret n° 795 sont certaines (元旦 1 j ; 春节 4 j = veille +
-# 3 premiers jours ; 清明 1 j ; 劳动节 2 j ; 端午 1 j ; 中秋 1 j ; 国庆 3 j).
-# Les ponts (调休) allongeront ces fenêtres : À COMPLÉTER dès la publication de
-# l'avis 2027, sinon quelques heures de « peak » seront annoncées à tort.
-HOLIDAYS_CN_2027_PROVISIONAL: tuple[str, ...] = (
-    "2027-01-01",  # 元旦
-    "2027-02-05", "2027-02-06", "2027-02-07",  # 春节 (除夕 / 初一 / 初二-初三 tombent le we)
-    "2027-04-05",  # 清明
-    "2027-05-01", "2027-05-02",  # 劳动节
+# 2027 — liste OFFICIELLE, texte intégral : 国务院办公厅关于2027年部分节假日安排的通知,
+# 国办发明电〔2026〕10号, publié le 05/11/2026, vérifié le 08/12/2026 sur
+# https://www.gov.cn/zhengce/content/202611/content_7085101.htm
+# Les samedis/dimanches de rattrapage travaillés (调休 : 31/01, 14/02, 08/05,
+# 26/09, 09/10) ne sont PAS des jours fériés : DeepSeek facture les week-ends
+# en creux de toute façon, ils restent donc hors liste.
+HOLIDAYS_CN_2027: tuple[str, ...] = (
+    "2027-01-01", "2027-01-02", "2027-01-03",  # 元旦
+    "2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09",  # 春节
+    "2027-02-10", "2027-02-11", "2027-02-12", "2027-02-13",
+    "2027-04-03", "2027-04-04", "2027-04-05",  # 清明
+    "2027-05-01", "2027-05-02", "2027-05-03", "2027-05-04", "2027-05-05",  # 劳动节
     "2027-06-09",  # 端午
     "2027-09-15",  # 中秋
-    "2027-10-01", "2027-10-02", "2027-10-03",  # 国庆
+    "2027-10-01", "2027-10-02", "2027-10-03", "2027-10-04",  # 国庆
+    "2027-10-05", "2027-10-06", "2027-10-07",
 )
 
 HOLIDAYS_CN: frozenset[str] = frozenset(
-    HOLIDAYS_CN_2026 + HOLIDAYS_CN_2027_PROVISIONAL
+    HOLIDAYS_CN_2026 + HOLIDAYS_CN_2027
 )
 
 PLATFORMS = ["binary_sensor", "sensor"]
